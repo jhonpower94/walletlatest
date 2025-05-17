@@ -1,0 +1,16 @@
+{
+  "projects": {
+    "default": "starmart-61ffe"
+  },
+  "targets": {
+    "starmart-61ffe": {
+      "hosting": {
+        "sm": [
+          "starmartwallet"
+        ]
+      }
+    }
+  },
+  "etags": {},
+  "dataconnectEmulatorConfig": {}
+}

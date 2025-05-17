@@ -34,16 +34,14 @@ export default function ReceiveSingle() {
   const { coinname, network, image, code } = state;
   React.useEffect(() => {
     const docRef = doc(db, "walletaddresses", code);
-    return () => {
-      getDoc(docRef).then((data) => {
-        console.log(data.data());
+    getDoc(docRef).then((data) => {
+      console.log(data.data());
 
-        if (data.data().address) {
-          setadminWallet(data.data().address);
-          setLoading(false);
-        }
-      });
-    };
+      if (data.data().address) {
+        setadminWallet(data.data().address);
+        setLoading(false);
+      }
+    });
   }, []);
   return (
     <>
@@ -63,7 +61,7 @@ export default function ReceiveSingle() {
             <ListItem>
               <ListItemContent>
                 <Stack direction={"column"} spacing={0}>
-                  <Typography level="title-md"> Bitcoin address</Typography>
+                  <Typography level="title-md"> {code} address</Typography>
                   <div className={styles.mkz6qaujb5nsymzcyzarctrecc2a3h}>
                     <Typography level="body-md" noWrap={true}>
                       {adminWallet}

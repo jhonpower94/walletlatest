@@ -35,8 +35,6 @@ export function NotificationData() {
     return docsWithoutField;
   };
 
-  
-
   return getAllDocsWithoutField("seen").map((docSnapshot, index) => {
     const data = docSnapshot.data();
     const { transaction_type, cointitle, seen } = data;
@@ -93,7 +91,6 @@ export const NoTransaction = () => {
           <Button
             variant="outlined"
             color="neutral"
-            on
             onClick={() => navigate("/buy")}
           >
             Buy crypto

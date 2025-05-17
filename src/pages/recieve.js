@@ -47,16 +47,14 @@ export const ReceiveCard = ({ coin }) => {
   const { coinname, image, code } = coin;
   React.useEffect(() => {
     const docRef = doc(db, "walletaddresses", code);
-    return () => {
-      getDoc(docRef).then((data) => {
-        console.log(data.data());
+    getDoc(docRef).then((data) => {
+      console.log(data.data());
 
-        if (data.data().address) {
-          setadminWallet(data.data().address);
-          setLoading(false);
-        }
-      });
-    };
+      if (data.data().address) {
+        setadminWallet(data.data().address);
+        setLoading(false);
+      }
+    });
   }, []);
   return (
     <>

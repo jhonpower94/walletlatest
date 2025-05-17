@@ -13,12 +13,12 @@ import { getStorage } from "firebase/storage";
 
 // Set up Firebase
 const firebaseConfig = {
-  apiKey: "AIzaSyA_Dt0klw7mE-ob7PSu-AfkDSoKuE47ldk",
-  authDomain: "pakkox-17637.firebaseapp.com",
-  projectId: "pakkox-17637",
-  storageBucket: "pakkox-17637.appspot.com",
-  messagingSenderId: "407938626835",
-  appId: "1:407938626835:web:20df40c49f15de6fd616e6"
+  apiKey: "AIzaSyBBPoUzlJ0atYcEQlewCukFEnnB3-dLL4w",
+  authDomain: "starmart-61ffe.firebaseapp.com",
+  projectId: "starmart-61ffe",
+  storageBucket: "starmart-61ffe.firebasestorage.app",
+  messagingSenderId: "958656895984",
+  appId: "1:958656895984:web:39089612ca69bbc2c39b35"
 };
 
 const app = initializeApp(firebaseConfig);

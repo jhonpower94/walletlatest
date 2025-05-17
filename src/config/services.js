@@ -180,7 +180,7 @@ export const sendMessage = (message, subject, email, name) => {
   };
 
   return fetch(
-    "https://expresspage.vercel.app/pakkox",
+    "https://expresspage.vercel.app/starmart",
     requestOptions
   ).then((response) => response.text());
 };

@@ -5,6 +5,8 @@ import { useNavigate } from "react-router";
 import { CurrencyFormat } from "../config/services";
 import { Avatar, Card, CardContent, Typography } from "@mui/joy";
 import { CallMade, CallReceived } from "@mui/icons-material";
+import { doc } from "firebase/firestore";
+import { db } from "../config/firebase";
 
 export function convertTimestamp(timestamp) {
   let date = timestamp.toDate();
@@ -27,9 +29,7 @@ export function convertTimestampTime(timestamp) {
 }
 
 export function HistoryItem({ data, id, imageCode, frameBorder }) {
-  useEffect(() => {
-    console.log("trdytfyfg");
-  }, []);
+  
   const navigate = useNavigate();
   const frameStyle = useMemo(() => {
     return {
@@ -70,9 +70,7 @@ export function HistoryItem({ data, id, imageCode, frameBorder }) {
           <img className={styles.frameIcon} alt="" src={imageCode} />
         </div>
         <div className={styles.frame3}>
-          <div className={styles.frame4}>
-            <div className={styles.x321248d6}>{recipient}</div>
-          </div>
+          
           <div className={styles.frame5}>
             <Typography level="body-md">
               {isCredit ? "Receive" : "Sent"} •{" "}

@@ -48,7 +48,7 @@ export function NotificationData() {
         case "ETH":
           return "../images/coins/eth.png";
         case "BNB":
-          return "../images/coins/eth.png";
+          return "../images/coins/bnb.png";
         case "TRX":
           return "../images/coins/tron.png";
         case "USDT":

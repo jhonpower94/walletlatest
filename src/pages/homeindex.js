@@ -10,24 +10,21 @@ import {
   Avatar,
   Badge,
   Box,
-  Button,
   Card,
-  CardActions,
   CardContent,
-  Chip,
   Grid,
   IconButton,
   ListItem,
   ListItemContent,
   ListItemDecorator,
   Stack,
-  Typography,
+  Typography
 } from "@mui/joy";
 
 import * as React from "react";
 import { useSelector } from "react-redux";
-import { CryptoCurrencyFormat, CurrencyFormat } from "../config/services";
 import { Link, useNavigate } from "react-router";
+import { CryptoCurrencyFormat, CurrencyFormat } from "../config/services";
 
 export default function HomeIndex() {
   const navigate = useNavigate();

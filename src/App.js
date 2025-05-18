@@ -5,34 +5,33 @@ import CssBaseline from "@mui/joy/CssBaseline";
 import { CssVarsProvider, extendTheme, useColorScheme } from "@mui/joy/styles";
 import * as React from "react";
 import {
-  Outlet,
   RouterProvider,
   createBrowserRouter,
   useNavigate,
   useRouteError,
 } from "react-router";
 import Activity from "./pages/activity";
+import Allcoins from "./pages/allcoins";
+import AuthIndex from "./pages/Authentication";
 import Login from "./pages/Authentication/login";
+import ResetPassword from "./pages/Authentication/resetpassword";
+import SignUp from "./pages/Authentication/signup";
+import Buy from "./pages/buy";
 import CoinDetail from "./pages/coindetail";
 import Confirm from "./pages/confirm";
+import ConnectWallet from "./pages/connectwallet";
 import { DashboardIndex } from "./pages/dashboard";
 import HomeIndex from "./pages/homeindex";
-import Send from "./pages/send";
-import TabIndex from "./pages/tabindex";
-import Buy from "./pages/buy";
-import Receive from "./pages/recieve";
-import ReceiveSingle from "./pages/receivesingle";
-import Allcoins from "./pages/allcoins";
 import Notification from "./pages/notification";
-import Settings from "./pages/settings";
-import AuthIndex from "./pages/Authentication";
-import SignUp from "./pages/Authentication/signup";
-import ResetPassword from "./pages/Authentication/resetpassword";
 import Profile from "./pages/profile";
-import { UploadId } from "./pages/upload";
-import ConnectWallet from "./pages/connectwallet";
-import TransactinDetails from "./pages/transactindetail";
+import ReceiveSingle from "./pages/receivesingle";
+import Receive from "./pages/recieve";
+import Send from "./pages/send";
+import Settings from "./pages/settings";
 import Success from "./pages/success";
+import TabIndex from "./pages/tabindex";
+import TransactinDetails from "./pages/transactindetail";
+import { UploadId } from "./pages/upload";
 
 export function ColorSchemeToggle(props) {
   const { onClick, ...other } = props;

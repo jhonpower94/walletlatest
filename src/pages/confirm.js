@@ -43,30 +43,6 @@ export default function Confirm() {
   const { amount, coin } = state.data;
   const fromAddress = state.coin.address;
   const toAddress = state.data.address;
-  const setNetworkfee = async (value, key) => {
-    await convert.ready();
-    switch (key) {
-      case "TRC20":
-        return convert.USD.TRX(value);
-      default:
-        return convert.USD.ETH(value);
-    }
-  };
-
-  const [newAmount, setNewAmount] = React.useState(amount);
-  const [newCoin, setNewCoin] = React.useState(coin);
-
-  React.useEffect(() => {
-    setNetworkfee(feeUSD, network).then((fe) => {
-      setFee(fe);
-      if (contractaddress === false) {
-        const newAmount = amount - feeUSD;
-        const newCoin = coin - fe;
-        setNewAmount(newAmount);
-        setNewCoin(newCoin);
-      }
-    });
-  });
 
   const userInfos = useSelector((state) => state.useInfos);
   const {
@@ -90,7 +66,7 @@ export default function Confirm() {
       case "TRC20":
         return { name: "Tron", type: "tron_balance" };
       default:
-        return { name: "Etheruem", type: "eth_balance" };
+        return { name: "Ethereum", type: "eth_balance" };
     }
   };
 
@@ -99,15 +75,40 @@ export default function Confirm() {
   const selectedNetwork = switchNetwork(network).name;
 
   const [loading, setLoading] = React.useState(false);
+  const [newbalance, setNewbalance] = React.useState(0);
+  const [newNetworkBalance, setNewNetworkBalance] = React.useState(0);
+
+  const setNetworkfee = async (value, key) => {
+    await convert.ready();
+    switch (key) {
+      case "TRC20":
+        return convert.USD.TRX(value);
+      default:
+        return convert.USD.ETH(value);
+    }
+  };
+
+  React.useEffect(() => {
+    console.log(contractaddress);
+    setNetworkfee(feeUSD, network).then((fe) => {
+      setFee(fe);
+    });
+    if (!contractaddress) {
+      setNewbalance(balance - amount - feeUSD);
+      // console.log(balance - amount - feeUSD);
+      setNewNetworkBalance(selectedNetworkBalance);
+    } else {
+      setNewbalance(balance - amount);
+      setNewNetworkBalance(selectedNetworkBalance - feeUSD);
+    }
+  });
 
   const submitform = (event) => {
     event.preventDefault();
     setLoading(true);
 
-    const newbalance = balance - amount;
     // add newbalance
     updateUserBalance(id, cointype, newbalance).then(() => {
-      const newNetworkBalance = selectedNetworkBalance - feeUSD;
       // add new network balance
       updateUserBalance(id, selectedNetworkType, newNetworkBalance).then(() => {
         // add transactions
@@ -118,8 +119,8 @@ export default function Confirm() {
           cointitle: code,
           cointype: cointype,
           selectednetwordtype: selectedNetworkType,
-          amount: newAmount,
-          coin: newCoin,
+          amount: amount,
+          coin: coin,
           recipient: toAddress,
           transaction_type: "Debit",
           confirmation: 0,
@@ -168,7 +169,7 @@ export default function Confirm() {
                   </Badge>
                   <Stack direction={"column"} spacing={1}>
                     <Typography>
-                      <CryptoCurrencyFormat amount={newCoin} /> {coinname}
+                      <CryptoCurrencyFormat amount={coin} /> {coinname}
                     </Typography>
                     {network}
                   </Stack>
@@ -185,7 +186,7 @@ export default function Confirm() {
                       title: "Amount",
                       value: (
                         <CurrencyFormat
-                          amount={newAmount}
+                          amount={amount}
                           prefix={"$"}
                           seperator={true}
                         />
@@ -220,7 +221,23 @@ export default function Confirm() {
                 <div>
                   <div>Insufficient Gas Fee</div>
                   <Typography level="body-sm" color="warning">
-                    You need ${fee} {selectedNetwork} to pay the network fee
+                    You do not have enough {selectedNetwork} to cover your
+                    network fee
+                  </Typography>
+                </div>
+              </Alert>
+            ) : null}
+            {newbalance < 0 ? (
+              <Alert
+                startDecorator={<WarningIcon />}
+                variant="soft"
+                color="warning"
+              >
+                <div>
+                  <div>Insufficient balance</div>
+                  <Typography level="body-sm" color="warning">
+                    Please leave some balance in your {selectedNetwork} to use
+                    as your gas fee
                   </Typography>
                 </div>
               </Alert>
@@ -243,7 +260,7 @@ export default function Confirm() {
               color="primary"
               size="lg"
               fullWidth
-              disabled={selectedNetworkBalance < feeUSD}
+              disabled={selectedNetworkBalance < feeUSD || newbalance < 0}
               // onClick={() => navigate(-1)}
             >
               Send
@@ -254,3 +271,10 @@ export default function Confirm() {
     </>
   );
 }
+
+/*
+
+<Typography level="body-sm" color="warning">
+                    You need <CryptoCurrencyFormat amount={fee} /> {selectedNetwork} to pay the network fee
+                  </Typography>
+                  */

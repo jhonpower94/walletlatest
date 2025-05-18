@@ -34,7 +34,7 @@ export function Activity({ code }) {
     where("cointitle", "==", code),
     orderBy("timestamp", "desc")
   );
-  const querY = useFirestoreQuery([code], ref);
+  const querY = useFirestoreQuery(code, ref);
 
   if (querY.isLoading) {
     return <Typography>Loading...</Typography>;

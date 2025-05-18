@@ -64,25 +64,22 @@ export default function TransactinDetails() {
     timestamp
   )}`;
   React.useEffect(() => {
-    return () => {
-      const docRef = doc(db, "walletaddresses", cointitle);
-      getDoc(docRef).then((data) => {
-        if (data.data().address) {
-          setaddrss(data.data().address);
-        }
-      });
-      handleChangeCoin(amount, cointitle).then((coin) => {
-        setCoinAmount(coin);
-      });
+    const docRef = doc(db, "walletaddresses", cointitle);
+    getDoc(docRef).then((data) => {
+      if (data.data().address) {
+        setaddrss(data.data().address);
+      }
+    });
+    handleChangeCoin(amount, cointitle).then((coin) => {
+      setCoinAmount(coin);
+    });
 
-      // mark as seen
-      if (seen === null) return;
-      const trxRef = doc(db, "users", userinfo.id, "transactions", id);
-      setDoc(trxRef, { seen: true }, { merge: true }).then(() =>
-        console.log("seen set")
-      );
-    };
-    // console.log(id);
+    // mark as seen
+    if (seen === null) return;
+    const trxRef = doc(db, "users", userinfo.id, "transactions", id);
+    setDoc(trxRef, { seen: true }, { merge: true }).then(() =>
+      console.log("seen set")
+    );
   }, [addrss, coinamount]);
 
   return (

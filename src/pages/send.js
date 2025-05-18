@@ -28,6 +28,22 @@ export const handleChangeCoin = async (value, key) => {
   }
 };
 
+export const handleChangeCoinMax = async (value, key) => {
+  await convert.ready();
+  switch (key) {
+    case "BTC":
+      return convert.USD.BTC(value);
+    case "ETH":
+      return convert.USD.ETH(value);
+    case "BNB":
+      return convert.USD.BNB(value);
+    case "TRX":
+      return convert.USD.TRX(value);
+    default:
+      return convert.USD.USDT(value);
+  }
+};
+
 export default function Send() {
   const navigate = useNavigate();
   let { state } = useLocation();
@@ -62,7 +78,7 @@ export default function Send() {
 
   const setMaxAmount = () => {
     if (balance > 0) {
-      handleChangeCoin(balance, code).then((vl) => {
+      handleChangeCoinMax(balance, code).then((vl) => {
         setData({ ...data, coin: vl, amount: balance });
       });
     }

@@ -78,7 +78,8 @@ export default function InstallPwa() {
         <Chip
           startDecorator={<Android />}
           size="lg"
-          variant="outlined" //onClick={onClick}>
+          variant="outlined"
+          onClick={onClick}
         >
           Install
         </Chip>

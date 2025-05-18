@@ -1,11 +1,11 @@
 import { Android, PhoneAndroid } from "@mui/icons-material";
-import { Box, Button, Chip, Sheet, Stack, Typography } from "@mui/joy";
+import { Chip, Sheet, Stack, Typography } from "@mui/joy";
 import * as React from "react";
 
 export default function InstallPwa() {
   const [supportsPWA, setSupportsPWA] = React.useState(false);
   const [promptInstall, setPromptInstall] = React.useState(null);
-  /*
+
   React.useEffect(() => {
     const handler = (e) => {
       e.preventDefault();
@@ -51,7 +51,7 @@ export default function InstallPwa() {
   if (!supportsPWA) {
     return null;
   }
-  */
+
   return (
     <>
       <Sheet
@@ -62,7 +62,7 @@ export default function InstallPwa() {
           position: "sticky",
           top: 0,
           width: "100vw",
-         
+
           zIndex: 9995,
           padding: "10px 10px",
           borderBottom: "1px solid",
@@ -76,7 +76,7 @@ export default function InstallPwa() {
           <PhoneAndroid fontSize="large" />
         </Stack>
         <Chip
-        startDecorator={<Android />}
+          startDecorator={<Android />}
           size="lg"
           variant="outlined" //onClick={onClick}>
         >

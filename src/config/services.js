@@ -4,6 +4,7 @@ import {
   collection,
   deleteDoc,
   doc,
+  getDoc,
   getDocs,
   orderBy,
   query,
@@ -205,4 +206,10 @@ export const Price = function({ amount }) {
       <CurrencyFormat amount={value} prefix="$" seperator={true} /> USD
     </>
   );
+};
+
+export const getWhatsapp = async () => {
+  const querydoc = doc(db, `whatsapp/number`);
+  const data = await getDoc(querydoc);
+  return data.data();
 };

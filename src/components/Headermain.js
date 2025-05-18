@@ -1,21 +1,34 @@
-import { NotificationsOutlined, SettingsOutlined } from "@mui/icons-material";
+import {
+  NotificationsOutlined,
+  SettingsOutlined,
+  WhatsApp,
+} from "@mui/icons-material";
 import { Avatar, Badge, IconButton, Sheet, Typography } from "@mui/joy";
 import * as React from "react";
 import { useSelector } from "react-redux";
 import { ColorSchemeToggle } from "../App";
 import styles from "./Headermain.module.css";
 import { useNavigate } from "react-router";
+import { getWhatsapp } from "../config/services";
 
 const HeaderMain = () => {
   const navigate = useNavigate();
   const userInfos = useSelector((state) => state.useInfos);
   const notificationLength = useSelector((state) => state.notification);
+  const [whatsapp, setWhatsapp] = React.useState("");
 
   const str = userInfos.email;
   const firstTwoChars = str.slice(0, 2);
 
   React.useEffect(() => {
-    console.log(notificationLength);
+    getWhatsapp().then((data) => {
+      if (data != undefined) {
+        setWhatsapp(data.number);
+        console.log(data.number);
+      } else {
+        setWhatsapp("");
+      }
+    });
   }, [notificationLength]);
 
   return (
@@ -36,12 +49,27 @@ const HeaderMain = () => {
           //  boxShadow: 'sm',
         }}
       >
-        <button className={styles.userinfo} onClick={()=>navigate("/profile")}>
+        <button
+          className={styles.userinfo}
+          onClick={() => navigate("/profile")}
+        >
           <Avatar variant="outlined" size="lg">
-            <Typography level="body-lg" textTransform={"uppercase"}>{firstTwoChars}</Typography>
+            <Typography level="body-lg" textTransform={"uppercase"}>
+              {firstTwoChars}
+            </Typography>
           </Avatar>
         </button>
         <div className={styles.notificationbuttonParent}>
+          {whatsapp === "" ? null : (
+            <IconButton
+              size="md"
+              variant="outlined"
+              sx={{ borderRadius: 50 }}
+              onClick={() => window.open(`https://wa.me/${whatsapp}`, "_blank")}
+            >
+              <WhatsApp fontSize="xl2" />
+            </IconButton>
+          )}
           <IconButton
             size="md"
             variant="outlined"

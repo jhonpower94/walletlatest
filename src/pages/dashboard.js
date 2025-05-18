@@ -195,7 +195,7 @@ export function DashboardIndex() {
           notifications.unsubscribe();
         };
       } else {
-        navigate("./account/login");
+        navigate("/auth/login");
       }
     });
   }, []);

@@ -1,13 +1,13 @@
 import "@fontsource/inter";
 import React from "react";
 import ReactDOM from "react-dom/client";
+import { QueryClient, QueryClientProvider } from "react-query";
+import { Provider } from "react-redux";
+import { legacy_createStore as createStore } from "redux";
+import { allreducer } from "../src/redux/reducer";
 import App from "./App";
 import "./global.css";
 import reportWebVitals from "./reportWebVitals";
-import { legacy_createStore as createStore } from "redux";
-import { allreducer } from "../src/redux/reducer";
-import { Provider } from "react-redux";
-import { QueryClient, QueryClientProvider } from "react-query";
 
 const queryClient = new QueryClient();
 export const store = createStore(allreducer);
@@ -15,6 +15,7 @@ export const store = createStore(allreducer);
 const root = ReactDOM.createRoot(document.getElementById("root"));
 root.render(
   <React.StrictMode>
+   
      <QueryClientProvider client={queryClient}>
     <Provider store={store}>
       <App />

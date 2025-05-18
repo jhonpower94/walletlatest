@@ -11,7 +11,7 @@ const HeaderBackButton = ({ title }) => {
           display: "flex",
           alignItems: "center",
           //justifyContent: "space-between",
-          position: "fixed",
+          position: "sticky",
           top: 0,
           width: "100vw",
           height: "var(--Header-height)",
@@ -30,7 +30,7 @@ const HeaderBackButton = ({ title }) => {
           <Typography>{title}</Typography>
         </Box>
       </Sheet>
-      <Box mt={12} />
+      <Box mt={4} />
     </>
   );
 };

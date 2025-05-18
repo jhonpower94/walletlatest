@@ -3,14 +3,13 @@ import {
   SettingsOutlined,
   WhatsApp,
 } from "@mui/icons-material";
-import { Avatar, Badge, Chip, IconButton, Sheet, Typography } from "@mui/joy";
+import { Avatar, Badge, IconButton, Sheet, Typography } from "@mui/joy";
 import * as React from "react";
 import { useSelector } from "react-redux";
-import { ColorSchemeToggle } from "../App";
-import styles from "./Headermain.module.css";
 import { useNavigate } from "react-router";
+import { ColorSchemeToggle } from "../App";
 import { getWhatsapp } from "../config/services";
-import InstallPwa from "../pages/installios";
+import styles from "./Headermain.module.css";
 
 const HeaderMain = () => {
   const navigate = useNavigate();
@@ -39,7 +38,7 @@ const HeaderMain = () => {
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
-          position: "fixed",
+          position: "sticky",
           top: 0,
           width: "100vw",
           height: "var(--Header-height)",
@@ -61,7 +60,7 @@ const HeaderMain = () => {
           </Avatar>
         </button>
         <div className={styles.notificationbuttonParent}>
-          <InstallPwa />
+          
           {whatsapp === "" ? null : (
             <IconButton
               size="md"

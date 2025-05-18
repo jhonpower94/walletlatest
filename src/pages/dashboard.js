@@ -1,15 +1,17 @@
 import {
   Box,
   CircularProgress,
-  Container,
-  Sheet,
   Stack,
-  Typography,
+  Typography
 } from "@mui/joy";
+import { ModalBackdrop } from "@mui/joy/Modal/Modal";
+import axios from "axios";
+import { collection, orderBy, query } from "firebase/firestore";
 import React from "react";
-import { Outlet, useNavigate } from "react-router";
-import styles from "./Hometab.module.css";
+import { Helmet } from "react-helmet";
 import { useDispatch } from "react-redux";
+import { Outlet, useNavigate } from "react-router";
+import { collectionData } from "rxfire/firestore";
 import { auth, db, onAuthStateChanged } from "../config/firebase";
 import { convert, getNotification, getUserInfo } from "../config/services";
 import {
@@ -18,12 +20,6 @@ import {
   userinfo$,
   walletData$,
 } from "../redux/action";
-import axios from "axios";
-import { collectionData } from "rxfire/firestore";
-import { collection, orderBy, query, where } from "firebase/firestore";
-import { Backdrop } from "@mui/material";
-import { ModalBackdrop } from "@mui/joy/Modal/Modal";
-import { Helmet } from "react-helmet";
 
 export function DashboardIndex() {
   const navigate = useNavigate();

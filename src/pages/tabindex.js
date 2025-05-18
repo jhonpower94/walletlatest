@@ -12,7 +12,6 @@ export default function TabIndex() {
   return (
     <Box pb={15}>
       <HeaderMain />
-      <Box pt={8} />
       <Container>
       <Outlet />
       </Container>

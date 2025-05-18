@@ -32,6 +32,7 @@ import Success from "./pages/success";
 import TabIndex from "./pages/tabindex";
 import TransactinDetails from "./pages/transactindetail";
 import { UploadId } from "./pages/upload";
+import InstallPwa from "./pages/installios";
 
 export function ColorSchemeToggle(props) {
   const { onClick, ...other } = props;
@@ -167,7 +168,12 @@ function App() {
   return (
     <CssVarsProvider theme={customTheme} disableTransitionOnChange>
       <CssBaseline />
+      <div>
+      <InstallPwa />
       <RouterProvider router={router} />
+
+      </div>
+      
     </CssVarsProvider>
   );
 }

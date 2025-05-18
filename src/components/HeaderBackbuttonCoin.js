@@ -11,7 +11,7 @@ const HeaderBackButtonCoin = ({ image, title }) => {
           display: "flex",
           alignItems: "center",
 
-          position: "fixed",
+          position: "sticky",
           top: 0,
           width: "100vw",
           height: "var(--Header-height)",
@@ -31,7 +31,7 @@ const HeaderBackButtonCoin = ({ image, title }) => {
           <Typography>{title}</Typography>
         </Stack>
       </Sheet>
-      <Box mt={12} />
+      <Box mt={2} />
     </>
   );
 };

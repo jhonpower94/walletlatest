@@ -8,7 +8,7 @@ import { Outlet } from "react-router";
 import { ColorSchemeToggle } from "../../App";
 import { Avatar, Stack } from "@mui/joy";
 
-export const siteName = "Starmart";
+export const siteName = "Apexcoin";
 
 export default function AuthIndex() {
   return (

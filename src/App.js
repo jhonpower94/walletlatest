@@ -29,10 +29,10 @@ import Receive from "./pages/recieve";
 import Send from "./pages/send";
 import Settings from "./pages/settings";
 import Success from "./pages/success";
-import TabIndex from "./pages/tabindex";
+
+import InstallPwa from "./pages/installios";
 import TransactinDetails from "./pages/transactindetail";
 import { UploadId } from "./pages/upload";
-import InstallPwa from "./pages/installios";
 
 export function ColorSchemeToggle(props) {
   const { onClick, ...other } = props;
@@ -81,17 +81,11 @@ const router = createBrowserRouter([
     children: [
       {
         path: "/",
-        element: <TabIndex />,
-        children: [
-          {
-            path: "/",
-            element: <HomeIndex />,
-          },
-          {
-            path: "/activity",
-            element: <Activity />,
-          },
-        ],
+        element: <HomeIndex />,
+      },
+      {
+        path: "/activity",
+        element: <Activity />,
       },
       {
         path: "/allcoin",

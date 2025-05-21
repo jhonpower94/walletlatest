@@ -1,12 +1,20 @@
 {
   "projects": {
-    "default": "starmart-61ffe"
+    "default": "starmart-61ffe",
+    "apex": "apexwallet-47c8f"
   },
   "targets": {
     "starmart-61ffe": {
       "hosting": {
         "sm": [
           "starmartwallet"
+        ]
+      }
+    },
+    "apexwallet-47c8f": {
+      "hosting": {
+        "apex": [
+          "apexuser"
         ]
       }
     }

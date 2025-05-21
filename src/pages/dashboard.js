@@ -1,9 +1,4 @@
-import {
-  Box,
-  CircularProgress,
-  Stack,
-  Typography
-} from "@mui/joy";
+import { Box, CircularProgress, Container, Stack, Typography } from "@mui/joy";
 import { ModalBackdrop } from "@mui/joy/Modal/Modal";
 import axios from "axios";
 import { collection, orderBy, query } from "firebase/firestore";
@@ -20,6 +15,7 @@ import {
   userinfo$,
   walletData$,
 } from "../redux/action";
+import HeaderMain from "../components/Headermain";
 
 export function DashboardIndex() {
   const navigate = useNavigate();

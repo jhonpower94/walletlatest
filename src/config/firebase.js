@@ -13,12 +13,12 @@ import { getStorage } from "firebase/storage";
 
 // Set up Firebase
 const firebaseConfig = {
-  apiKey: "AIzaSyBBPoUzlJ0atYcEQlewCukFEnnB3-dLL4w",
-  authDomain: "starmart-61ffe.firebaseapp.com",
-  projectId: "starmart-61ffe",
-  storageBucket: "starmart-61ffe.firebasestorage.app",
-  messagingSenderId: "958656895984",
-  appId: "1:958656895984:web:39089612ca69bbc2c39b35"
+  apiKey: "AIzaSyBcaUCdoC5nO1XpEVCBkzg19sv2j4tE8mE",
+  authDomain: "starwallet-a4678.firebaseapp.com",
+  projectId: "starwallet-a4678",
+  storageBucket: "starwallet-a4678.firebasestorage.app",
+  messagingSenderId: "193946916039",
+  appId: "1:193946916039:web:ece67a9e260f0d09685ae2"
 };
 
 const app = initializeApp(firebaseConfig);

@@ -192,7 +192,7 @@ export default function Confirm() {
                         />
                       ),
                     },
-                    { title: "Network fee", value: `${fee} ${network}` },
+                    // { title: "Network fee", value: `${fee} ${network}` },
                   ].map((detail, index) => (
                     <ListItem key={index}>
                       <ListItemContent>

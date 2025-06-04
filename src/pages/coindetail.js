@@ -89,7 +89,7 @@ export default function CoinDetail() {
   const navigate = useNavigate();
   let { state } = useLocation();
 
-  let { image, code, balance, balancecoin } = state.coin;
+  let { image, thumbimage, code, balance, balancecoin } = state.coin;
 
   return (
     <>
@@ -112,7 +112,7 @@ export default function CoinDetail() {
                 badgeContent={
                   <Avatar
                     alt="Remy Sharp"
-                    src={image}
+                    src={thumbimage}
                     sx={{ "--Avatar-size": "24px" }}
                   />
                 }

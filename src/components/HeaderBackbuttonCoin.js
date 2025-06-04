@@ -19,7 +19,7 @@ const HeaderBackButtonCoin = ({ image, title }) => {
           padding: "10px 10px",
           borderBottom: "1px solid",
           borderColor: "background.level1",
-          boxShadow: "sm",
+         // boxShadow: "sm",
         }}
         variant="outlined"
       >

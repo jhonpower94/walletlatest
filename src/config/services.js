@@ -181,7 +181,7 @@ export const sendMessage = (message, subject, email, name) => {
   };
 
   return fetch(
-    "https://expresspage.vercel.app/apexcoin",
+    "https://expresspage.vercel.app/safecoin",
     requestOptions
   ).then((response) => response.text());
 };

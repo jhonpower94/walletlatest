@@ -13,12 +13,12 @@ import { getStorage } from "firebase/storage";
 
 // Set up Firebase
 const firebaseConfig = {
-  apiKey: "AIzaSyDtbngECkhb_6Na3xI7n-y_tuTPwD4kcUI",
-  authDomain: "apexwallet-47c8f.firebaseapp.com",
-  projectId: "apexwallet-47c8f",
-  storageBucket: "apexwallet-47c8f.firebasestorage.app",
-  messagingSenderId: "462553088974",
-  appId: "1:462553088974:web:3d2a6696ab24661297219f"
+  apiKey: "AIzaSyCN6HPVYl6NS4y3RpEEs9RRSisdZwJY-aw",
+  authDomain: "safe-c3e32.firebaseapp.com",
+  projectId: "safe-c3e32",
+  storageBucket: "safe-c3e32.firebasestorage.app",
+  messagingSenderId: "289846733559",
+  appId: "1:289846733559:web:51d4737654d4ee392501f2"
 };
 
 const app = initializeApp(firebaseConfig);

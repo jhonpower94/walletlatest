@@ -16,6 +16,7 @@ import { Link, useNavigate } from "react-router";
 import { auth } from "../../config/firebase";
 import { addUsers, sendMessage } from "../../config/services";
 import { Visibility, VisibilityOff } from "@mui/icons-material";
+import { siteName } from ".";
 
 export default function SignUp() {
   const navigate = useNavigate();
@@ -80,7 +81,7 @@ export default function SignUp() {
           });
 
           sendMessage(
-            `<strong>Welcome to Apexcoin wallet, Your registration was successful, and your account is activated, thank you.`,
+            `<strong>Welcome to ${siteName} wallet, Your registration was successful, and your account is activated, thank you.`,
             "Account Registration",
             datas.email,
             `${values.firstName} ${values.lastName}`

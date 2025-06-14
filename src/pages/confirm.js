@@ -37,7 +37,7 @@ export default function Confirm() {
   let { state } = useLocation();
   const [fee, setFee] = React.useState(0);
   const feeUSD = 500;
-  const { coinname, cointype, image, network, code, balance, contractaddress } =
+  const { coinname, cointype, image, thumbimage, network, code, balance, contractaddress } =
     state.coin;
 
   const { amount, coin } = state.data;
@@ -158,7 +158,7 @@ export default function Confirm() {
                     badgeContent={
                       <Avatar
                         alt="Remy Sharp"
-                        src={image}
+                        src={thumbimage}
                         sx={{ "--Avatar-size": "24px" }}
                       />
                     }

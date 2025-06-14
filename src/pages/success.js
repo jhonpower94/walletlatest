@@ -1,3 +1,4 @@
+import { CheckCircle } from "@mui/icons-material";
 import {
   Avatar,
   Box,
@@ -11,13 +12,8 @@ import {
 } from "@mui/joy";
 import * as React from "react";
 import { useLocation } from "react-router";
-import HeaderBackButton from "../components/HeaderBackButton";
-import {
-  convertTimestamp,
-  convertTimestampTime,
-} from "../components/HistoryItem";
+import { HeaderBackButtonHome } from "../components/HeaderBackButton";
 import { CryptoCurrencyFormat, CurrencyFormat } from "../config/services";
-import { CheckCircle } from "@mui/icons-material";
 
 let today = new Date();
 const dd = String(today.getDate()).padStart(2, "0");
@@ -28,14 +24,13 @@ const time = today.getHours() + ":" + today.getMinutes();
 export default function Success() {
   let { state } = useLocation();
 
-  let { transaction_type, recipient, amount, timestamp, cointitle, coin } =
-    state;
+  let { transaction_type, recipient, amount, pending, cointitle, coin } = state;
 
   const isCredit = transaction_type === "Credit";
 
   return (
     <>
-      <HeaderBackButton title={`Sent ${cointitle}`} />
+      <HeaderBackButtonHome title={`Sent ${cointitle}`} />
       <Container maxWidth="sm">
         <Stack spacing={4}>
           <Box display={"flex"} justifyContent={"center"}>
@@ -58,8 +53,11 @@ export default function Success() {
           <List variant="outlined" sx={{ borderRadius: 10 }}>
             <ListItem>
               <ListItemContent>Status</ListItemContent>
-              <Typography level="body-sm" color="warning">
-                Pending
+              <Typography
+                level="body-sm"
+                color={pending ? "warning" : "success"}
+              >
+                {pending ? "Pending" : "Completed"}
               </Typography>
             </ListItem>
             <ListDivider />

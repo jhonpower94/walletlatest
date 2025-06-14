@@ -78,6 +78,7 @@ const router = createBrowserRouter([
   {
     path: "/",
     element: <DashboardIndex />,
+    errorElement: <ErrorBoundary />,
     children: [
       {
         path: "/",
@@ -160,7 +161,7 @@ const router = createBrowserRouter([
 
 function App() {
   return (
-    <CssVarsProvider theme={customTheme} disableTransitionOnChange>
+    <CssVarsProvider defaultMode="dark" theme={customTheme} disableTransitionOnChange>
       <CssBaseline />
       <div>
       <InstallPwa />

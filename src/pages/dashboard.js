@@ -193,10 +193,6 @@ export function DashboardIndex() {
 
   return (
     <>
-      <Helmet>
-      <script src="//code.jivosite.com/widget/7OlmagBQ6u" async />
-
-      </Helmet>
       {loading ? (
         <ModalBackdrop
           sx={{

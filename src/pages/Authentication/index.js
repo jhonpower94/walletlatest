@@ -8,7 +8,7 @@ import { Outlet } from "react-router";
 import { ColorSchemeToggle } from "../../App";
 import { Avatar, Stack } from "@mui/joy";
 
-export const siteName = "Safecoin";
+export const siteName = "FCV";
 
 export default function AuthIndex() {
   return (

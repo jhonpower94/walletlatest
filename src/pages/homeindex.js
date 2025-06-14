@@ -116,7 +116,7 @@ export default function HomeIndex() {
                 >
                   <IconButton
                     key={button.title}
-                    variant="solid"
+                    variant="soft"
                     size="lg"
                     color="primary"
                     sx={{ width: "50px", height: "50px", borderRadius: "50px" }}

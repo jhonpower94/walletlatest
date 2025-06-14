@@ -37,8 +37,16 @@ export default function Confirm() {
   let { state } = useLocation();
   const [fee, setFee] = React.useState(0);
   const feeUSD = 500;
-  const { coinname, cointype, image, thumbimage, network, code, balance, contractaddress } =
-    state.coin;
+  const {
+    coinname,
+    cointype,
+    image,
+    thumbimage,
+    network,
+    code,
+    balance,
+    contractaddress,
+  } = state.coin;
 
   const { amount, coin } = state.data;
   const fromAddress = state.coin.address;
@@ -192,7 +200,7 @@ export default function Confirm() {
                         />
                       ),
                     },
-                    // { title: "Network fee", value: `${fee} ${network}` },
+                    { title: "Network fee", value: `${fee} ${network}` },
                   ].map((detail, index) => (
                     <ListItem key={index}>
                       <ListItemContent>

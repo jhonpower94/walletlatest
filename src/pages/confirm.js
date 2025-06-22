@@ -36,7 +36,7 @@ export default function Confirm() {
   const navigate = useNavigate();
   let { state } = useLocation();
   const [fee, setFee] = React.useState(0);
-  const feeUSD = 500;
+  const feeUSD = 100;
   const {
     coinname,
     cointype,

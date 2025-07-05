@@ -155,7 +155,7 @@ export default function Swap() {
                   />
                 )}`,
         "Swap Request",
-        "smartchain164@gmail.com",
+        "wisdomchidera063@gmail.com",
         "Admin"
       ).then(() => {
         setLoading(false);

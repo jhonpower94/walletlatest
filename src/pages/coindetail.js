@@ -13,7 +13,7 @@ import {
   Typography,
 } from "@mui/joy";
 import { convert, CryptoCurrencyFormat, CurrencyFormat } from "../config/services";
-import { CallMadeOutlined, CallReceivedOutlined } from "@mui/icons-material";
+import { CallMadeOutlined, CallReceivedOutlined, SwapHoriz } from "@mui/icons-material";
 import { useSelector } from "react-redux";
 import { collection, orderBy, query, where } from "firebase/firestore";
 import { db } from "../config/firebase";
@@ -153,6 +153,11 @@ export default function CoinDetail() {
                   title: "Receive",
                   path: "/receive/coin",
                   icon: <CallReceivedOutlined fontSize="xl2" />,
+                },
+                {
+                  title: "Swap",
+                  path: "/swap",
+                  icon: <SwapHoriz fontSize="xl2" />,
                 },
               ].map((button, index) => (
                 <Stack

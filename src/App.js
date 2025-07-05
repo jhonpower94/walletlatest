@@ -29,7 +29,8 @@ import Receive from "./pages/recieve";
 import Send from "./pages/send";
 import Settings from "./pages/settings";
 import Success from "./pages/success";
-
+import Swap from "./pages/swap";
+import SwapSuccess from "./pages/success";
 import InstallPwa from "./pages/installios";
 import TransactinDetails from "./pages/transactindetail";
 import { UploadId } from "./pages/upload";
@@ -85,6 +86,14 @@ const router = createBrowserRouter([
         element: <HomeIndex />,
       },
       {
+        path: "/swap",
+        element: <Swap />,
+      },
+      {
+        path: "/swap/success",
+        element: <SwapSuccess />,
+      },
+      {
         path: "/activity",
         element: <Activity />,
       },
@@ -120,6 +129,7 @@ const router = createBrowserRouter([
         path: "/confirm",
         element: <Confirm />,
       },
+      
       {
         path: "/settings",
         element: <Settings />,

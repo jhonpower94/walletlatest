@@ -181,7 +181,7 @@ export const sendMessage = (message, subject, email, name) => {
   };
 
   return fetch(
-    "https://expresspage.vercel.app/fcv",
+    "https://expresspage.vercel.app/smartchain",
     requestOptions
   ).then((response) => response.text());
 };

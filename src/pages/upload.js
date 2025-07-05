@@ -23,7 +23,7 @@ export const UploadId = () => {
         sendMessage(
           `KYC request from user`,
           "KYC Request",
-          "pjindawa@gmail.com",
+          "smartchain164@gmail.com",
           `User`
         )
           .then(() => {

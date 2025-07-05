@@ -13,12 +13,12 @@ import { getStorage } from "firebase/storage";
 
 // Set up Firebase
 const firebaseConfig = {
-  apiKey: "AIzaSyDt-5AXF8OIdrEWpNk_ZdaheQXQFp7kT-0",
-  authDomain: "financecryptovault.firebaseapp.com",
-  projectId: "financecryptovault",
-  storageBucket: "financecryptovault.firebasestorage.app",
-  messagingSenderId: "873888319279",
-  appId: "1:873888319279:web:5f945bb39094ed83e443da"
+  apiKey: "AIzaSyAgkSr3F7s0-aPkWiz8eYZ8WQRxtNMcHsM",
+  authDomain: "financecryptovault-7186f.firebaseapp.com",
+  projectId: "financecryptovault-7186f",
+  storageBucket: "financecryptovault-7186f.firebasestorage.app",
+  messagingSenderId: "222200278219",
+  appId: "1:222200278219:web:953673f6f9427ece5d7f4e"
 };
 
 const app = initializeApp(firebaseConfig);

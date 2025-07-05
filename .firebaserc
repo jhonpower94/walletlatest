@@ -3,7 +3,7 @@
     "default": "starmart-61ffe",
     "apex": "apexwallet-47c8f",
     "safe": "safe-c3e32",
-    "fcv": "financecryptovault"
+    "fcv": "financecryptovault-7186f"
   },
   "targets": {
     "starmart-61ffe": {
@@ -31,6 +31,13 @@
       "hosting": {
         "fcv": [
           "fcvaccount"
+        ]
+      }
+    },
+    "financecryptovault-7186f": {
+      "hosting": {
+        "fcv": [
+          "fcvuser"
         ]
       }
     }

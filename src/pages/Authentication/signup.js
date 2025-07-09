@@ -87,16 +87,12 @@ export default function SignUp() {
             `${values.firstName} ${values.lastName}`
           )
             .then(() => {
-              setTimeout(() => {
-                setLoading(false);
+              setLoading(false);
                 navigate("/");
-              }, 7000);
             })
             .catch(() => {
-              setTimeout(() => {
-                setLoading(false);
-                navigate("/");
-              }, 7000);
+              setLoading(false);
+              navigate("/");
             });
         });
       })

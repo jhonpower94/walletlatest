@@ -229,8 +229,8 @@ export default function Confirm() {
                 <div>
                   <div>Insufficient Gas Fee</div>
                   <Typography level="body-sm" color="warning">
-                    You do not have enough {selectedNetwork} to cover your
-                    network fee
+                    {`You do not have enough ${selectedNetwork} to cover your
+                    network fee`}
                   </Typography>
                 </div>
               </Alert>

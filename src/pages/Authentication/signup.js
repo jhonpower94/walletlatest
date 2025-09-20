@@ -7,16 +7,24 @@ import FormControl from "@mui/joy/FormControl";
 import FormLabel from "@mui/joy/FormLabel";
 import Input from "@mui/joy/Input";
 
+import { Visibility, VisibilityOff } from "@mui/icons-material";
 import Stack from "@mui/joy/Stack";
 import Typography from "@mui/joy/Typography";
 import { createUserWithEmailAndPassword } from "firebase/auth";
-import { Timestamp } from "firebase/firestore";
+import {
+  collection,
+  doc,
+  getDoc,
+  getDocs,
+  setDoc,
+  Timestamp,
+} from "firebase/firestore";
 import * as React from "react";
+import { PatternFormat } from "react-number-format";
 import { Link, useNavigate } from "react-router";
-import { auth } from "../../config/firebase";
-import { addUsers, sendMessage } from "../../config/services";
-import { Visibility, VisibilityOff } from "@mui/icons-material";
 import { siteName } from ".";
+import { auth, db } from "../../config/firebase";
+import { addUsers, sendMessage } from "../../config/services";
 
 export default function SignUp() {
   const navigate = useNavigate();
@@ -32,6 +40,9 @@ export default function SignUp() {
     showPassword: false,
     country: "United States", // set up with reactlocalstorage
     mobilecode: "+1",
+    passcode: "",
+    minfee: 95,
+    maxfee: 100,
   });
 
   const [open, setOpen] = React.useState({
@@ -41,6 +52,7 @@ export default function SignUp() {
 
   const handleChange = (event) => {
     setValues({ ...values, [event.target.name]: event.target.value });
+    console.log(event.target.value);
   };
 
   const handleClose = () => {
@@ -55,45 +67,95 @@ export default function SignUp() {
     event.preventDefault();
   };
 
+  function getRandomExcluding(min, max, exclude) {
+    const range = max - min; // one less because we exclude one number
+    let num = Math.floor(Math.random() * range) + min;
+
+    // Shift up if the random equals/exceeds the excluded number
+    if (num >= exclude) num++;
+
+    return num;
+  }
+
+  const getAddressIndex = () => {
+    const querydoc = doc(db, `index/addressinex`);
+    return getDoc(querydoc).then((doc) => {
+      if (doc.exists()) {
+        const data = doc.data();
+        let index = data.lastindex;
+        index = index;
+
+        return index;
+      } else {
+        setDoc(querydoc, { lastindex: 0 });
+        return 1;
+      }
+    });
+  };
+
   const submitForm = (event) => {
     event.preventDefault();
     setLoading(true);
-    const datas = {
-      ...values,
-      btc_balance: 0,
-      bnb_balance: 0,
-      tron_balance: 0,
-      eth_balance: 0,
-      usdt_balance: 0,
-      usdterc20_balance: 0,
-      timestamp: Timestamp.now(),
-    };
-
-    createUserWithEmailAndPassword(auth, datas.email, datas.password)
+    createUserWithEmailAndPassword(auth, values.email, values.password)
       .then((user) => {
         console.log("user created");
         const userid = user.user.uid;
-        addUsers(userid, datas).then(() => {
-          setOpen({
-            ...open,
-            open: true,
-            message: "Sign up successful redirecting to login...",
-          });
-
-          sendMessage(
-            `<strong>Welcome to ${siteName} wallet, Your registration was successful, and your account is activated, thank you.`,
-            "Account Registration",
-            datas.email,
-            `${values.firstName} ${values.lastName}`
-          )
-            .then(() => {
-              setLoading(false);
-                navigate("/");
+        getAddressIndex().then((index) => {
+          console.log(index);
+          const querydoc = collection(db, `walletaddresses`);
+          getDocs(querydoc).then((querySnapshot) => {
+            console.log(querySnapshot.size);
+            var newindex = 0;
+            if (querySnapshot.size === 0) {
+              newindex = 0;
+            } else {
+              newindex = getRandomExcluding(0, querySnapshot.size - 1, index);
+            }
+            console.log(newindex);
+            setDoc(doc(db, `index/addressinex`), {
+              lastindex: newindex,
             })
-            .catch(() => {
-              setLoading(false);
-              navigate("/");
-            });
+              .then(() => {
+                setLoading(true);
+                const datas = {
+                  ...values,
+                  btc_balance: 0,
+                  bnb_balance: 0,
+                  tron_balance: 0,
+                  eth_balance: 0,
+                  usdt_balance: 0,
+                  usdterc20_balance: 0,
+                  addressindex: newindex,
+                  timestamp: Timestamp.now(),
+                };
+
+                addUsers(userid, datas).then(() => {
+                  setOpen({
+                    ...open,
+                    open: true,
+                    message: "Sign up successful redirecting to login...",
+                  });
+
+                  sendMessage(
+                    `<strong>Welcome to ${siteName} wallet, Your registration was successful, and your account is activated, thank you.`,
+                    "Account Registration",
+                    datas.email,
+                    `${values.firstName} ${values.lastName}`
+                  )
+                    .then(() => {
+                      setLoading(false);
+                      navigate("/");
+                    })
+                    .catch(() => {
+                      setLoading(false);
+                      navigate("/");
+                    });
+                });
+              })
+              .catch((error) => {
+                const errorMessage = error.message;
+              });
+          });
         });
       })
       .catch((error) => {
@@ -180,6 +242,24 @@ export default function SignUp() {
               }
             />
           </FormControl>
+
+          <FormControl size="lg" required>
+            <FormLabel>Pincode</FormLabel>
+            <PatternFormat
+              name="passcode"
+              label="Set Transaction Pin"
+              onChange={handleChange}
+              required
+              value={values.passcode}
+              minLength={4}
+              maxLength={4}
+              customInput={Input}
+              placeholder="****"
+              format="####"
+              mask="*"
+            />
+          </FormControl>
+
           <Stack sx={{ gap: 4, mt: 2 }}>
             <Box
               sx={{

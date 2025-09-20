@@ -43,13 +43,18 @@ export default function AssetItems() {
                   sx={{ "--Badge-paddingX": "0px" }}
                   slotProps={{ badge: { style: { boxShadow: "none" } } }}
                 >
-                  <Avatar src={coin.image} size="md" />
+                  <Avatar
+                    src={coin.image}
+                    size="md"
+                    variant="outlined"
+                    color="neutral"
+                  />
                 </Badge>
               </ListItemDecorator>
 
               <ListItemContent>
                 <Stack direction="column" spacing={1} ml={2}>
-                  <Typography level="body-lg">{coin.code}</Typography>
+                  <Typography level="title-sm">{coin.code}</Typography>
 
                   <Typography level="title-sm">
                     <CurrencyFormat

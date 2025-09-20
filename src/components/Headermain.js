@@ -1,5 +1,7 @@
 import {
+  AccountCircle,
   NotificationsOutlined,
+  Person,
   SettingsOutlined,
   WhatsApp,
 } from "@mui/icons-material";
@@ -44,23 +46,41 @@ const HeaderMain = () => {
           height: "var(--Header-height)",
           zIndex: 9995,
           padding: "5px 10px",
-          borderBottom: "1px solid",
-          borderColor: "background.level1",
+          backgroundColor: "background.body",
+          //  borderBottom: "1px solid",
+          //  borderColor: "background.level1",
           //  boxShadow: 'sm',
         }}
       >
-        <button
-          className={styles.userinfo}
-          onClick={() => navigate("/profile")}
+        <Badge
+          variant="plain"
+          badgeInset={"15%"}
+          anchorOrigin={{ vertical: "bottom", horizontal: "right" }}
+          slotProps={{ badge: { style: { boxShadow: "none", padding: 0 } } }}
+          badgeContent={
+            <button
+              className={styles.userinfo}
+              onClick={() => navigate("/profile")}
+            >
+              <Avatar
+                variant="outlined"
+                alt="User"
+                sx={{ "--Avatar-size": "22px" }}
+              >
+                <Person />
+              </Avatar>
+            </button>
+          }
         >
-          <Avatar variant="outlined" size="lg">
-            <Typography level="body-lg" textTransform={"uppercase"}>
-              {firstTwoChars}
-            </Typography>
-          </Avatar>
-        </button>
+          <button
+            className={styles.userinfo}
+            onClick={() => navigate("/profile")}
+          >
+            <Avatar variant="outlined" size="lg" src="./logo.png" />
+          </button>
+        </Badge>
+
         <div className={styles.notificationbuttonParent}>
-          
           {whatsapp === "" ? null : (
             <IconButton
               size="md"

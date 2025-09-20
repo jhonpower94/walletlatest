@@ -88,7 +88,7 @@ export default function Send() {
     <>
       <HeaderBackButton title={`Send ${code}`} />
 
-      <Container>
+      <Container maxWidth="sm">
         <Stack spacing={6} mt={4}>
           <FormControl>
             <FormLabel>Receiver {code} address</FormLabel>
@@ -165,7 +165,7 @@ export default function Send() {
             size="lg"
             disabled={balance < data.amount || balance == 0 || data.amount < 1}
             onClick={() =>
-              navigate("/confirm", {
+              navigate("/passcode", {
                 state: {
                   coin: state,
                   data: data,

@@ -15,7 +15,7 @@ import {
   Stack,
   Typography,
 } from "@mui/joy";
-import { doc, getDoc } from "firebase/firestore";
+import { collection, doc, getDoc } from "firebase/firestore";
 import CopyToClipboard from "react-copy-to-clipboard";
 import { QRCode } from "react-qrcode-logo";
 import { useLocation } from "react-router";
@@ -31,8 +31,9 @@ export default function ReceiveSingle() {
   const handleClose = () => {
     setOpen(false);
   };
-  const { coinname, network, image, code } = state;
+  const { address, network, image, code } = state;
   React.useEffect(() => {
+    /*
     const docRef = doc(db, "walletaddresses", code);
     getDoc(docRef).then((data) => {
       console.log(data.data());
@@ -42,6 +43,7 @@ export default function ReceiveSingle() {
         setLoading(false);
       }
     });
+    */
   }, []);
   return (
     <>
@@ -51,7 +53,7 @@ export default function ReceiveSingle() {
           <Box display={"flex"} justifyContent={"center"}>
             <QRCode
               size={200}
-              value={adminWallet}
+              value={address}
               logoImage={image}
               logoPaddingStyle="circle"
               removeQrCodeBehindLogo={true}
@@ -64,27 +66,21 @@ export default function ReceiveSingle() {
                   <Typography level="title-md"> {code} address</Typography>
                   <div className={styles.mkz6qaujb5nsymzcyzarctrecc2a3h}>
                     <Typography level="body-md" noWrap={true}>
-                      {adminWallet}
+                      {address}
                     </Typography>
                   </div>
                 </Stack>
               </ListItemContent>
-              {loading ? (
-                <CircularProgress size="sm" />
-              ) : (
-                <CopyToClipboard
-                  text={adminWallet}
-                  onCopy={() => setOpen(true)}
+
+              <CopyToClipboard text={address} onCopy={() => setOpen(true)}>
+                <Button
+                  variant="solid"
+                  color="primary"
+                  sx={{ borderRadius: 10 }}
                 >
-                  <Button
-                    variant="solid"
-                    color="primary"
-                    sx={{ borderRadius: 10 }}
-                  >
-                    Copy
-                  </Button>
-                </CopyToClipboard>
-              )}
+                  Copy
+                </Button>
+              </CopyToClipboard>
             </ListItem>
             <ListDivider />
             <ListItem>

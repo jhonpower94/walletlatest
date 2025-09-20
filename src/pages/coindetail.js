@@ -94,7 +94,7 @@ export default function CoinDetail() {
   return (
     <>
       <HeaderBackButtonCoin image={image} title={code} />
-      <Container>
+      <Container maxWidth="md">
         <Grid
           container
           direction="column"

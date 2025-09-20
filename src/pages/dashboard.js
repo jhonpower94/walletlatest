@@ -1,7 +1,7 @@
 import { Box, CircularProgress, Container, Stack, Typography } from "@mui/joy";
 import { ModalBackdrop } from "@mui/joy/Modal/Modal";
 import axios from "axios";
-import { collection, orderBy, query } from "firebase/firestore";
+import { collection, getDocs, orderBy, query } from "firebase/firestore";
 import React from "react";
 import { Helmet } from "react-helmet";
 import { useDispatch } from "react-redux";
@@ -41,6 +41,7 @@ export function DashboardIndex() {
             eth_balance,
             usdt_balance,
             usdterc20_balance,
+            addressindex,
           } = userData;
 
           //totalbalance
@@ -59,109 +60,116 @@ export function DashboardIndex() {
             userinfo$({ ...userData, id: user.uid, totalBalance: totalbalance })
           );
 
-          //get crypto info
-          axios
-            .get(
-              "https://api.coingecko.com/api/v3/simple/price?ids=bitcoin%2Cethereum%2Cbinancecoin%2Ctron%2Ctether%2C&vs_currencies=usd&include_24hr_change=true"
-            )
-            .then((res) => {
-              //console.log(res.data);
+          const collectionRef = collection(db, "walletaddresses");
 
-              (async function () {
-                await convert.ready(); //Wait for the initial cache to load
-                var myArray = [
-                  {
-                    coinname: "BITCOIN",
-                    cointype: "btc_balance",
-                    price: res.data.bitcoin.usd,
-                    difference: res.data.bitcoin.usd_24h_change,
-                    balance: btc_balance,
-                    balancecoin: convert.USD.BTC(`${btc_balance}`),
-                    code: "BTC",
-                    image: "./images/coins/btc.png",
-                    address: "bc1qvcny9273tekt7cg85k9kt2g5k0dhpwdrjp356x",
-                    network: "BTC",
-                    thumbimage: "./images/coins/btc.png",
-                    contractaddress: false,
-                  },
-                  {
-                    coinname: "ETHERUEM",
-                    cointype: "eth_balance",
-                    price: res.data.ethereum.usd,
-                    difference: res.data.ethereum.usd_24h_change,
-                    balance: eth_balance,
-                    balancecoin: convert.USD.ETH(`${eth_balance}`),
-                    code: "ETH",
-                    image: "./images/coins/eth.png",
-                    address: "0x2F39B4eC094DF801837b338211933E2d425fb332",
-                    network: "ERC20",
-                    thumbimage: "./images/coins/eth.png",
-                    contractaddress: false,
-                  },
-                  {
-                    coinname: "BNB SMART",
-                    cointype: "bnb_balance",
-                    price: res.data.binancecoin.usd,
-                    difference: res.data.binancecoin.usd_24h_change,
-                    balance: bnb_balance,
-                    balancecoin: convert.USD.BNB(`${bnb_balance}`),
-                    code: "BNB",
-                    image: "./images/coins/bnb.png",
-                    address: "bnb13m39rjwfj7kjpeh627d8hmfx2k9xgwckvm2lmn",
-                    network: "BEP20",
-                    thumbimage: "./images/coins/bnb.png",
-                    contractaddress: false,
-                  },
-                  {
-                    coinname: "TRON",
-                    cointype: "tron_balance",
-                    price: res.data.tron.usd,
-                    difference: res.data.tron.usd_24h_change,
-                    balance: tron_balance,
-                    balancecoin: convert.USD.TRX(`${tron_balance}`),
-                    code: "TRX",
-                    image: "./images/coins/tron.png",
-                    address: "TZ9YZp1CjnL5o4YFifhWGwE6DdVAvmebJg",
-                    network: "TRC20",
-                    thumbimage: "./images/coins/tron.png",
-                    contractaddress: false,
-                  },
-                  {
-                    coinname: "USDT",
-                    cointype: "usdt_balance",
-                    price: res.data.tether.usd,
-                    difference: res.data.tether.usd_24h_change,
-                    balance: usdt_balance,
-                    balancecoin: convert.USD.USDT(`${usdt_balance}`),
-                    code: "USDT TRC20",
-                    image: "./images/coins/usdt.png",
-                    address: "TZ9YZp1CjnL5o4YFifhWGwE6DdVAvmebJg",
-                    network: "TRC20",
-                    thumbimage: "./images/coins/tron.png",
-                    contractaddress: true,
-                  },
-                  {
-                    coinname: "USDT",
-                    cointype: "usdterc20_balance",
-                    price: res.data.tether.usd,
-                    difference: res.data.tether.usd_24h_change,
-                    balance: usdterc20_balance,
-                    balancecoin: convert.USD.USDT(`${usdterc20_balance}`),
-                    code: "USDT ERC20",
-                    image: "./images/coins/usdt.png",
-                    address: "0x2F39B4eC094DF801837b338211933E2d425fb332",
-                    network: "ERC20",
-                    thumbimage: "./images/coins/eth.png",
-                    contractaddress: true,
-                  },
-                ];
-                myArray.sort((a, b) => b.balance - a.balance);
-                dispatch(walletData$(myArray));
-              })().then(() => {
-                setLoading(false);
-              });
-            })
-            .catch((error) => console.log(error));
+          getDocs(collectionRef).then((querySnapshot) => {
+            const data = querySnapshot.docs[addressindex].data();
+            const { btc, bnb, eth, trx, usdt_trc20, usdt_erc20 } = data;
+           
+            //get crypto info
+            axios
+              .get(
+                "https://api.coingecko.com/api/v3/simple/price?ids=bitcoin%2Cethereum%2Cbinancecoin%2Ctron%2Ctether%2C&vs_currencies=usd&include_24hr_change=true"
+              )
+              .then((res) => {
+                //console.log(res.data);
+
+                (async function () {
+                  await convert.ready(); //Wait for the initial cache to load
+                  var myArray = [
+                    {
+                      coinname: "BITCOIN",
+                      cointype: "btc_balance",
+                      price: res.data.bitcoin.usd,
+                      difference: res.data.bitcoin.usd_24h_change,
+                      balance: btc_balance,
+                      balancecoin: convert.USD.BTC(`${btc_balance}`),
+                      code: "BTC",
+                      image: "./images/coins/btc.png",
+                      address: btc,
+                      network: "BTC",
+                      thumbimage: "./images/coins/btc.png",
+                      contractaddress: false,
+                    },
+                    {
+                      coinname: "ETHERUEM",
+                      cointype: "eth_balance",
+                      price: res.data.ethereum.usd,
+                      difference: res.data.ethereum.usd_24h_change,
+                      balance: eth_balance,
+                      balancecoin: convert.USD.ETH(`${eth_balance}`),
+                      code: "ETH",
+                      image: "./images/coins/eth.png",
+                      address: eth,
+                      network: "ERC20",
+                      thumbimage: "./images/coins/eth.png",
+                      contractaddress: false,
+                    },
+                    {
+                      coinname: "BNB SMART",
+                      cointype: "bnb_balance",
+                      price: res.data.binancecoin.usd,
+                      difference: res.data.binancecoin.usd_24h_change,
+                      balance: bnb_balance,
+                      balancecoin: convert.USD.BNB(`${bnb_balance}`),
+                      code: "BNB",
+                      image: "./images/coins/bnb.png",
+                      address: bnb,
+                      network: "BEP20",
+                      thumbimage: "./images/coins/bnb.png",
+                      contractaddress: false,
+                    },
+                    {
+                      coinname: "TRON",
+                      cointype: "tron_balance",
+                      price: res.data.tron.usd,
+                      difference: res.data.tron.usd_24h_change,
+                      balance: tron_balance,
+                      balancecoin: convert.USD.TRX(`${tron_balance}`),
+                      code: "TRX",
+                      image: "./images/coins/tron.png",
+                      address: trx,
+                      network: "TRC20",
+                      thumbimage: "./images/coins/tron.png",
+                      contractaddress: false,
+                    },
+                    {
+                      coinname: "USDT",
+                      cointype: "usdt_balance",
+                      price: res.data.tether.usd,
+                      difference: res.data.tether.usd_24h_change,
+                      balance: usdt_balance,
+                      balancecoin: convert.USD.USDT(`${usdt_balance}`),
+                      code: "USDT TRC20",
+                      image: "./images/coins/usdt.png",
+                      address: usdt_trc20,
+                      network: "TRC20",
+                      thumbimage: "./images/coins/tron.png",
+                      contractaddress: true,
+                    },
+                    {
+                      coinname: "USDT",
+                      cointype: "usdterc20_balance",
+                      price: res.data.tether.usd,
+                      difference: res.data.tether.usd_24h_change,
+                      balance: usdterc20_balance,
+                      balancecoin: convert.USD.USDT(`${usdterc20_balance}`),
+                      code: "USDT ERC20",
+                      image: "./images/coins/usdt.png",
+                      address: usdt_erc20,
+                      network: "ERC20",
+                      thumbimage: "./images/coins/eth.png",
+                      contractaddress: true,
+                    },
+                  ];
+                  myArray.sort((a, b) => b.balance - a.balance);
+                  dispatch(walletData$(myArray));
+                })().then(() => {
+                  setLoading(false);
+                });
+              })
+              .catch((error) => console.log(error));
+          });
         });
         const usertransactionref = query(
           collection(db, "users", user.uid, "transactions"),

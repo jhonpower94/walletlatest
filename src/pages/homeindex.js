@@ -7,9 +7,11 @@ import {
   HomeOutlined,
   Visibility,
   VisibilityOff,
+  Wallet,
 } from "@mui/icons-material";
 import {
   Box,
+  Card,
   Chip,
   Container,
   Grid,
@@ -42,7 +44,7 @@ export default function HomeIndex() {
   return (
     <>
       <HeaderMain />
-      <Container>
+      <Container maxWidth="md">
         <Grid
           container
           direction="column"
@@ -51,83 +53,90 @@ export default function HomeIndex() {
           mt={2}
         >
           <Grid>
-            <Stack direction="column" spacing={1} alignItems={"flex-start"}>
-              <Stack direction="column" spacing={0}>
-                <Stack direction={"row"} spacing={1} alignItems={"center"}>
-                  <Typography level="title-sm">Available balance</Typography>
-                  <IconButton
-                    size="sm"
-                    variant="plain"
-                    color="neutral"
-                    onClick={() => setSahowbalance(!showbalance)}
-                  >
-                    {showbalance ? <Visibility /> : <VisibilityOff />}
-                  </IconButton>
+            <Card variant="outlined" sx={{ p: 2 }}>
+              <Stack spacing={2}>
+                <Stack direction="column" spacing={0}>
+                  <Stack direction={"row"} spacing={1} alignItems={"center"}>
+                    <Typography level="title-sm">Available balance</Typography>
+                    <IconButton
+                      size="sm"
+                      variant="plain"
+                      color="neutral"
+                      onClick={() => setSahowbalance(!showbalance)}
+                    >
+                      {showbalance ? <Visibility /> : <VisibilityOff />}
+                    </IconButton>
+                  </Stack>
+
+                  <Typography level="h1">
+                    {showbalance ? (
+                      <CurrencyFormat
+                        amount={userinfo.totalBalance}
+                        prefix={"$"}
+                        seperator={true}
+                      />
+                    ) : (
+                      "* * * *"
+                    )}
+                  </Typography>
                 </Stack>
-
-                <Typography level="h1">
-                  {showbalance ? (
-                    <CurrencyFormat
-                      amount={userinfo.totalBalance}
-                      prefix={"$"}
-                      seperator={true}
-                    />
-                  ) : (
-                    "* * * *"
-                  )}
-                </Typography>
-              </Stack>
-            </Stack>
-          </Grid>
-
-          <Grid mt={2}>
-            <Box
-              sx={{
-                display: "flex",
-                gap: 2,
-                flexWrap: "wrap",
-                justifyContent: "space-evenly",
-                alignItems: "center",
-              }}
-            >
-              {[
-                {
-                  title: "Send",
-                  path: "/allcoin",
-                  icon: <CallMadeOutlined fontSize="xl2" />,
-                },
-                {
-                  title: "Receive",
-                  path: "/receive",
-                  icon: <CallReceivedOutlined fontSize="xl2" />,
-                },
-                { title: "Buy", path: "/buy", icon: <Add fontSize="xl2" /> },
-                {
-                  title: "Connect",
-                  path: "/connect",
-                  icon: <Cable fontSize="xl2" />,
-                },
-              ].map((button, index) => (
-                <Stack
-                  key={index}
-                  direction="column"
-                  spacing={1}
-                  alignItems="center"
+                <Box
+                  sx={{
+                    display: "flex",
+                    gap: 2,
+                    flexWrap: "wrap",
+                    justifyContent: "space-evenly",
+                    alignItems: "center",
+                  }}
                 >
-                  <IconButton
-                    key={button.title}
-                    variant="soft"
-                    size="lg"
-                    color="primary"
-                    sx={{ width: "50px", height: "50px", borderRadius: "50px" }}
-                    onClick={() => navigate(button.path)}
-                  >
-                    {button.icon}
-                  </IconButton>
-                  <Typography>{button.title}</Typography>
-                </Stack>
-              ))}
-            </Box>
+                  {[
+                    {
+                      title: "Send",
+                      path: "/allcoin",
+                      icon: <CallMadeOutlined fontSize="xl2" />,
+                    },
+                    {
+                      title: "Receive",
+                      path: "/receive",
+                      icon: <CallReceivedOutlined fontSize="xl2" />,
+                    },
+                    {
+                      title: "Buy",
+                      path: "/buy",
+                      icon: <Add fontSize="xl2" />,
+                    },
+                    {
+                      title: "Connect",
+                      path: "/connect",
+                      icon: <Cable fontSize="xl2" />,
+                    },
+                  ].map((button, index) => (
+                    <Stack
+                      key={index}
+                      direction="column"
+                      spacing={1}
+                      alignItems="center"
+                    >
+                      <IconButton
+                        key={button.title}
+                        variant="solid"
+                        size="lg"
+                        color="primary"
+                        sx={{
+                          width: "50px",
+                          height: "50px",
+                          borderRadius: "50px",
+                        }}
+                        onClick={() => navigate(button.path)}
+                      >
+                        {button.icon}
+                      </IconButton>
+                      <Typography>{button.title}</Typography>
+                    </Stack>
+                  ))}
+                </Box>
+              </Stack>
+            </Card>
           </Grid>
 
           <Grid mt={2}>
@@ -161,7 +170,9 @@ export default function HomeIndex() {
                 }}
               >
                 <Tab indicatorInset>
-                  <ListItemDecorator sx={{fontSize: "larger"}}>&#128176;</ListItemDecorator>
+                  <ListItemDecorator sx={{ fontSize: "larger" }}>
+                    <Wallet />
+                  </ListItemDecorator>
                   Assets
                 </Tab>
 

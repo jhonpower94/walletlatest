@@ -3,21 +3,18 @@ import {
   Avatar,
   Card,
   CardContent,
-  CircularProgress,
   Container,
   IconButton,
   Snackbar,
   Stack,
-  Typography,
+  Typography
 } from "@mui/joy";
-import { doc, getDoc } from "firebase/firestore";
 import * as React from "react";
 import CopyToClipboard from "react-copy-to-clipboard";
 import { useSelector } from "react-redux";
 import { useNavigate } from "react-router";
 import HeaderBackButton from "../components/HeaderBackButton";
 import styles from "../components/RecieveCard.module.css";
-import { db } from "../config/firebase";
 
 export default function Receive() {
   const walletData = useSelector((state) => state.walletsData);
@@ -38,24 +35,13 @@ export default function Receive() {
 
 export const ReceiveCard = ({ coin }) => {
   const navigate = useNavigate();
-  const [adminWallet, setadminWallet] = React.useState("");
-  const [loading, setLoading] = React.useState(true);
+
   const [open, setOpen] = React.useState(false);
   const handleClose = () => {
     setOpen(false);
   };
-  const { coinname, image, code } = coin;
-  React.useEffect(() => {
-    const docRef = doc(db, "walletaddresses", code);
-    getDoc(docRef).then((data) => {
-      console.log(data.data());
+  const { coinname, image, address } = coin;
 
-      if (data.data().address) {
-        setadminWallet(data.data().address);
-        setLoading(false);
-      }
-    });
-  }, []);
   return (
     <>
       <Card variant="outlined">
@@ -65,7 +51,7 @@ export const ReceiveCard = ({ coin }) => {
               <Typography level="title-md">Your {coinname} address</Typography>
               <div className={styles.mkz6qaujb5nsymzcyzarctrecc2a3h}>
                 <Typography level="body-md" noWrap={true}>
-                  {adminWallet}
+                  {address}
                 </Typography>
               </div>
               <Avatar variant="outlined" size="sm" src={image} />
@@ -80,22 +66,16 @@ export const ReceiveCard = ({ coin }) => {
               >
                 <QrCode2 />
               </IconButton>
-              {loading ? (
-                <CircularProgress size="sm" />
-              ) : (
-                <CopyToClipboard
-                  text={adminWallet}
-                  onCopy={() => setOpen(true)}
+
+              <CopyToClipboard text={address} onCopy={() => setOpen(true)}>
+                <IconButton
+                  size="md"
+                  variant="outlined"
+                  sx={{ borderRadius: 50 }}
                 >
-                  <IconButton
-                    size="md"
-                    variant="outlined"
-                    sx={{ borderRadius: 50 }}
-                  >
-                    <FileCopyOutlined />
-                  </IconButton>
-                </CopyToClipboard>
-              )}
+                  <FileCopyOutlined />
+                </IconButton>
+              </CopyToClipboard>
             </Stack>
           </Stack>
         </CardContent>

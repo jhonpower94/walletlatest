@@ -34,6 +34,7 @@ import SwapSuccess from "./pages/success";
 import InstallPwa from "./pages/installios";
 import TransactinDetails from "./pages/transactindetail";
 import { UploadId } from "./pages/upload";
+import Security from "./pages/security";
 
 export function ColorSchemeToggle(props) {
   const { onClick, ...other } = props;
@@ -60,7 +61,44 @@ export function ColorSchemeToggle(props) {
   );
 }
 
-const customTheme = extendTheme({ defaultColorScheme: "dark" });
+const customTheme = extendTheme({
+  colorSchemes: {
+    dark: {
+      palette: {
+        primary: {
+          50: "#f0fdf4",
+          100: "#dcfce7",
+          200: "#bbf7d0",
+          300: "#86efac",
+          400: "#4ade80",
+          500: "#22c55e",
+          600: "#16a34a",
+          700: "#15803d",
+          800: "#166534",
+          900: "#14532d",
+        },
+        background: { body: "#0c1117", surface: "#151b23" },
+      },
+    },
+    light: {
+      palette: {
+        primary: {
+          50: "#f0fdf4",
+          100: "#dcfce7",
+          200: "#bbf7d0",
+          300: "#86efac",
+          400: "#4ade80",
+          500: "#22c55e",
+          600: "#16a34a",
+          700: "#15803d",
+          800: "#166534",
+          900: "#14532d",
+        },
+      },
+    },
+  },
+  defaultColorScheme: "dark",
+});
 
 function ErrorBoundary() {
   const navigate = useNavigate();
@@ -126,10 +164,14 @@ const router = createBrowserRouter([
         element: <Send />,
       },
       {
+        path: "/passcode",
+        element: <Security />,
+      },
+      {
         path: "/confirm",
         element: <Confirm />,
       },
-      
+
       {
         path: "/settings",
         element: <Settings />,
@@ -171,14 +213,16 @@ const router = createBrowserRouter([
 
 function App() {
   return (
-    <CssVarsProvider defaultMode="dark" theme={customTheme} disableTransitionOnChange>
+    <CssVarsProvider
+      defaultMode="dark"
+      theme={customTheme}
+      disableTransitionOnChange
+    >
       <CssBaseline />
       <div>
-      <InstallPwa />
-      <RouterProvider router={router} />
-
+        <InstallPwa />
+        <RouterProvider router={router} />
       </div>
-      
     </CssVarsProvider>
   );
 }

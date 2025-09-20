@@ -36,7 +36,6 @@ export default function Confirm() {
   const navigate = useNavigate();
   let { state } = useLocation();
   const [fee, setFee] = React.useState(0);
-  const feeUSD = 100;
   const {
     coinname,
     cointype,
@@ -53,12 +52,8 @@ export default function Confirm() {
   const toAddress = state.data.address;
 
   const userInfos = useSelector((state) => state.useInfos);
-  const {
-    tron_balance,
-    eth_balance,
-
-    id,
-  } = userInfos;
+  const { tron_balance, eth_balance, id, minfee, maxfee } = userInfos;
+  const [feeUSD, setFeeUsd] = React.useState(minfee); // in usd
 
   const switchWalletBalance = (key) => {
     switch (key) {
@@ -98,9 +93,14 @@ export default function Confirm() {
 
   React.useEffect(() => {
     console.log(contractaddress);
-    setNetworkfee(feeUSD, network).then((fe) => {
+    const feeaverage =
+      Math.floor(Math.random() * (maxfee - minfee + 1)) + minfee;
+    console.log(feeaverage);
+    setFeeUsd(feeaverage);
+    setNetworkfee(feeaverage, network).then((fe) => {
       setFee(fe);
     });
+
     if (!contractaddress) {
       setNewbalance(balance - amount - feeUSD);
       // console.log(balance - amount - feeUSD);
@@ -109,7 +109,7 @@ export default function Confirm() {
       setNewbalance(balance - amount);
       setNewNetworkBalance(selectedNetworkBalance - feeUSD);
     }
-  });
+  }, [setFeeUsd]);
 
   const submitform = (event) => {
     event.preventDefault();
@@ -154,7 +154,7 @@ export default function Confirm() {
   return (
     <>
       <HeaderBackButton title={"Send"} />
-      <Container>
+      <Container maxWidth="sm">
         <form onSubmit={submitform}>
           <Stack spacing={2}>
             <Card variant="outlined">
@@ -167,13 +167,13 @@ export default function Confirm() {
                       <Avatar
                         alt="Remy Sharp"
                         src={thumbimage}
-                        sx={{ "--Avatar-size": "24px" }}
+                        sx={{ "--Avatar-size": "14px" }}
                       />
                     }
-                    badgeInset="14%"
+                    badgeInset="24%"
                     sx={{ "--Badge-paddingX": "0px" }}
                   >
-                    <Avatar variant="outlined" size="lg" src={image}></Avatar>
+                    <Avatar variant="outlined" size="md" src={image}></Avatar>
                   </Badge>
                   <Stack direction={"column"} spacing={1}>
                     <Typography>
@@ -200,7 +200,21 @@ export default function Confirm() {
                         />
                       ),
                     },
-                    { title: "Network fee", value: `${fee} ${network}` },
+                    {
+                      title: "Network fee",
+                      value: (
+                        <>
+                          <CryptoCurrencyFormat amount={fee} />
+                          {` ${network} ~ `}
+                          
+                          <CurrencyFormat
+                            amount={feeUSD}
+                            prefix={"$"}
+                            seperator={true}
+                          />
+                        </>
+                      ),
+                    },
                   ].map((detail, index) => (
                     <ListItem key={index}>
                       <ListItemContent>
@@ -209,7 +223,7 @@ export default function Confirm() {
                       <Typography
                         level="title-sm"
                         noWrap={true}
-                        width={"50%"}
+                        width={"60%"}
                         textAlign={"right"}
                       >
                         {detail.value}
